@@ -1,0 +1,19 @@
+{
+  "model": "logistic_regression",
+  "family": "Ako",
+  "seed": 1,
+  "best_params": {
+    "C": 10
+  },
+  "threshold": 0.9792676903856826,
+  "default_threshold": 0.5,
+  "unseen_family_rows": 1999,
+  "recall_unseen_family": 0.9929964982491246,
+  "fpr": 0.0004562043795620438,
+  "confusion": {
+    "tn": 4382,
+    "fp": 2,
+    "fn": 14,
+    "tp": 1985
+  }
+}

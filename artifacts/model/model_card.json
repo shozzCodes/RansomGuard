@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "model_name": "RansomGuard linear model",
+  "model_type": "logistic_regression",
+  "version": "0.1.0",
+  "created_utc": "2026-12-05T11:04:16+00:00",
+  "verdict_labels": {
+    "high": "Malware-like profile",
+    "review": "Needs review",
+    "low": "No malware indicators found"
+  },
+  "thresholds": {
+    "score": "logit (log-odds of the malware-like class)",
+    "malware_like_logit": 1.846454885029205,
+    "review_logit": -6.832840728307675,
+    "chosen_on": "validation",
+    "rule": "malware-like: highest validation recall with validation FPR <= 0.01; review band starts at the most sensitive threshold with validation FPR <= 0.02"
+  },
+  "input_contract": {
+    "columns": [
+      "pslist.nproc",
+      "pslist.nppid",
+      "pslist.avg_threads",
+      "pslist.nprocs64bit",
+      "pslist.avg_handlers",
+      "dlllist.ndlls",
+      "dlllist.avg_dlls_per_proc",
+      "handles.nhandles",
+      "handles.avg_handles_per_proc",
+      "handles.nport",
+      "handles.nfile",
+      "handles.nevent",
+      "handles.ndesktop",
+      "handles.nkey",
+      "handles.nthread",
+      "handles.ndirectory",
+      "handles.nsemaphore",
+      "handles.ntimer",
+      "handles.nsection",
+      "handles.nmutant",
+      "ldrmodules.not_in_load",
+      "ldrmodules.not_in_init",
+      "ldrmodules.not_in_mem",
+      "ldrmodules.not_in_load_avg",
+      "ldrmodules.not_in_init_avg",
+      "ldrmodules.not_in_mem_avg",
+      "malfind.ninjections",
+      "malfind.commitCharge",
+      "malfind.protection",
+      "malfind.uniqueInjections",
+      "psxview.not_in_pslist",
+      "psxview.not_in_eprocess_pool",
+      "psxview.not_in_ethread_pool",
+      "psxview.not_in_pspcid_list",
+      "psxview.not_in_csrss_handles",
+      "psxview.not_in_session",
+      "psxview.not_in_deskthrd",
+      "psxview.not_in_pslist_false_avg",
+      "psxview.not_in_eprocess_pool_false_avg",
+      "psxview.not_in_ethread_pool_false_avg",
+      "psxview.not_in_pspcid_list_false_avg",
+      "psxview.not_in_csrss_handles_false_avg",
+      "psxview.not_in_session_false_avg",
+      "psxview.not_in_deskthrd_false_avg",
+      "modules.nmodules",
+      "svcscan.nservices",
+      "svcscan.kernel_drivers",
+      "svcscan.fs_drivers",
+      "svcscan.process_services",
+      "svcscan.shared_process_services",
+      "svcscan.interactive_process_services",
+      "svcscan.nactive",
+      "callbacks.ncallbacks",
+      "callbacks.nanonymous",
+      "callbacks.ngeneric"
+    ],
+    "n_columns": 55,
+    "optional_columns": [
+      "sample_id"
+    ],
+    "ignored_if_present": [
+      "Category",
+      "Class"
+    ],
+    "constant_in_training_and_unused": [
+      "pslist.nprocs64bit",
+      "handles.nport",
+      "svcscan.interactive_process_services",
+      "callbacks.ngeneric"
+    ]
+  },
+  "training": {
+    "dataset": "CIC-MalMem-2022 (file malmem.csv)",
+    "dataset_sha256": "5ade1609e2b33b29855875d3aea6f66a1607b1ef0c853a02a64ce7d00faf3453",
+    "task": "Benign vs Ransomware (spyware/Trojan excluded from training)",
+    "rows": 38750,
+    "seed": 0,
+    "grouping": "malware by executable id; benign row-level (decision 1)",
+    "split": {
+      "train": {
+        "rows": 27130,
+        "ransomware": 6671,
+        "benign": 20459,
+        "groups": 21157,
+        "fraction_of_rows": 0.7001
+      },
+      "val": {
+        "rows": 5808,
+        "ransomware": 1424,
+        "benign": 4384,
+        "groups": 4533,
+        "fraction_of_rows": 0.1499
+      },
+      "test": {
+        "rows": 5812,
+        "ransomware": 1428,
+        "benign": 4384,
+        "groups": 4534,
+        "fraction_of_rows": 0.15
+      }
+    },
+    "hyperparameters": {
+      "C": 1
+    }
+  },
+  "selection": {
+    "rule": "gate -> mean validation AP -> ties within margin broken by interpretability",
+    "mean_validation_ap": {
+      "ann": 1.0,
+      "decision_tree": 0.99898,
+      "logistic_regression": 0.99999,
+      "random_forest": 0.99985,
+      "svm": 0.99999
+    },
+    "passed_gate": [
+      "ann",
+      "decision_tree",
+      "logistic_regression",
+      "random_forest",
+      "svm"
+    ],
+    "tied_candidates": [
+      "ann",
+      "decision_tree",
+      "logistic_regression",
+      "random_forest",
+      "svm"
+    ],
+    "ap_tie_margin": 0.002,
+    "simplicity_order": [
+      "logistic_regression",
+      "decision_tree",
+      "random_forest",
+      "svm",
+      "ann"
+    ],
+    "chosen": "logistic_regression"
+  },
+  "family_holdout_gate": {
+    "folds": 15,
+    "folds_expected": 15,
+    "mean_recall": 0.998,
+    "worst_recall": 0.993,
+    "mean_fpr": 0.00143,
+    "per_family_mean_recall": {
+      "Ako": 0.9947,
+      "Conti": 0.9992,
+      "Maze": 0.9989,
+      "Pysa": 0.9994,
+      "Shade": 0.9981
+    },
+    "passed": true
+  },
+  "known_limitations": [
+    "Trained on one public dataset (CIC-MalMem-2022) of memory-derived features captured in lab virtual machines. Real-world accuracy is unknown and probably lower than lab results.",
+    "Near-perfect scores in testing show the classes are easy to separate in this dataset (even a linear model does it); they are not evidence of real-world accuracy.",
+    "The model detects a malware-like memory profile, not ransomware specifically: it also flags 97-99% of spyware and Trojan samples, and ransomware could not be separated from other malware with these features.",
+    "It analyses 55 pre-extracted memory/process features only. It does not open or scan files and cannot judge input that was extracted differently from the training data.",
+    "Benign rows had no executable id, so near-duplicate benign records may sit in different training and test subsets.",
+    "A decision-support triage tool: not antivirus or EDR, and no real-time protection.",
+    "Malware that leaves these memory features unchanged, or evades them, may be missed."
+  ],
+  "internal_evaluation": {
+    "internal_only": true,
+    "note": "Seed-0 grouped test split. Do not display without the known limitations.",
+    "test_at_malware_like_threshold": {
+      "threshold": 1.846454885029205,
+      "confusion": {
+        "tn": 4383,
+        "fp": 1,
+        "fn": 0,
+        "tp": 1428
+      },
+      "accuracy": 0.9998279421885754,
+      "precision": 0.9993002099370188,
+      "recall": 1.0,
+      "f1": 0.999649982499125,
+      "fpr": 0.0002281021897810219,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0
+    },
+    "test_rows_in_review_band": {
+      "benign": 90,
+      "malware_like": 0
+    },
+    "other_malware_flagged_as_ransomware": {
+      "logistic_regression": {
+        "Spyware": 0.9755,
+        "Trojan": 0.9929
+      },
+      "random_forest": {
+        "Spyware": 0.9881,
+        "Trojan": 0.9963
+      }
+    },
+    "three_class_feasibility": {
+      "logistic_regression": false,
+      "random_forest": false
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "scikit_learn_training_only": "1.9.1",
+    "pandas": "3.0.6"
+  }
+}

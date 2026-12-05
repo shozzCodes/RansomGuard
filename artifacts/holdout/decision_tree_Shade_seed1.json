@@ -1,0 +1,20 @@
+{
+  "model": "decision_tree",
+  "family": "Shade",
+  "seed": 1,
+  "best_params": {
+    "max_depth": 5,
+    "min_samples_leaf": 1
+  },
+  "threshold": 1.0,
+  "default_threshold": 0.5,
+  "unseen_family_rows": 2125,
+  "recall_unseen_family": 1.0,
+  "fpr": 0.0002281021897810219,
+  "confusion": {
+    "tn": 4383,
+    "fp": 1,
+    "fn": 0,
+    "tp": 2125
+  }
+}

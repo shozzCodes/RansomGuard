@@ -1,0 +1,19 @@
+{
+  "model": "logistic_regression",
+  "family": "Shade",
+  "seed": 0,
+  "best_params": {
+    "C": 1
+  },
+  "threshold": 0.6527954023505861,
+  "default_threshold": 0.5,
+  "unseen_family_rows": 2125,
+  "recall_unseen_family": 0.9967058823529412,
+  "fpr": 0.0002281021897810219,
+  "confusion": {
+    "tn": 4383,
+    "fp": 1,
+    "fn": 7,
+    "tp": 2118
+  }
+}

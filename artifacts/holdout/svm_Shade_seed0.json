@@ -1,0 +1,19 @@
+{
+  "model": "svm",
+  "family": "Shade",
+  "seed": 0,
+  "best_params": {
+    "C": 10
+  },
+  "threshold": 0.6567642558330758,
+  "default_threshold": 0.0,
+  "unseen_family_rows": 2125,
+  "recall_unseen_family": 0.9981176470588236,
+  "fpr": 0.0,
+  "confusion": {
+    "tn": 4384,
+    "fp": 0,
+    "fn": 4,
+    "tp": 2121
+  }
+}

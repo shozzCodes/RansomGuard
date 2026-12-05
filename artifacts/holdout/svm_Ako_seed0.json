@@ -1,0 +1,19 @@
+{
+  "model": "svm",
+  "family": "Ako",
+  "seed": 0,
+  "best_params": {
+    "C": 10
+  },
+  "threshold": 0.6463530867601743,
+  "default_threshold": 0.0,
+  "unseen_family_rows": 1999,
+  "recall_unseen_family": 0.9939969984992496,
+  "fpr": 0.0,
+  "confusion": {
+    "tn": 4384,
+    "fp": 0,
+    "fn": 12,
+    "tp": 1987
+  }
+}

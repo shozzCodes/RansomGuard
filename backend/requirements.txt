@@ -1,0 +1,10 @@
+# Used from Phase 5
+fastapi>=0.111
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+python-multipart>=0.0.9
+slowapi>=0.1.9
+pandas>=2.2
+numpy>=1.26
+joblib>=1.4

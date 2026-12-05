@@ -1,0 +1,20 @@
+{
+  "model": "decision_tree",
+  "family": "Pysa",
+  "seed": 2,
+  "best_params": {
+    "max_depth": 5,
+    "min_samples_leaf": 1
+  },
+  "threshold": 0.994549581864544,
+  "default_threshold": 0.5,
+  "unseen_family_rows": 1658,
+  "recall_unseen_family": 0.9993968636911942,
+  "fpr": 0.0,
+  "confusion": {
+    "tn": 4384,
+    "fp": 0,
+    "fn": 1,
+    "tp": 1657
+  }
+}

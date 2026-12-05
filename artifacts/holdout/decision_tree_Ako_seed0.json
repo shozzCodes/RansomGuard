@@ -1,0 +1,20 @@
+{
+  "model": "decision_tree",
+  "family": "Ako",
+  "seed": 0,
+  "best_params": {
+    "max_depth": 5,
+    "min_samples_leaf": 1
+  },
+  "threshold": 0.9970009964190831,
+  "default_threshold": 0.5,
+  "unseen_family_rows": 1999,
+  "recall_unseen_family": 1.0,
+  "fpr": 0.0,
+  "confusion": {
+    "tn": 4384,
+    "fp": 0,
+    "fn": 0,
+    "tp": 1999
+  }
+}

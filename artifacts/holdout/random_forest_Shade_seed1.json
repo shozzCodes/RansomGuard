@@ -1,0 +1,20 @@
+{
+  "model": "random_forest",
+  "family": "Shade",
+  "seed": 1,
+  "best_params": {
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "threshold": 0.94,
+  "default_threshold": 0.5,
+  "unseen_family_rows": 2125,
+  "recall_unseen_family": 0.995764705882353,
+  "fpr": 0.0002281021897810219,
+  "confusion": {
+    "tn": 4383,
+    "fp": 1,
+    "fn": 9,
+    "tp": 2116
+  }
+}

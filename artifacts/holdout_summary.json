@@ -1,0 +1,89 @@
+{
+  "criteria": {
+    "holdout_seeds": [
+      0,
+      1,
+      2
+    ],
+    "min_mean_recall": 0.99,
+    "min_worst_recall": 0.98,
+    "max_mean_fpr": 0.01
+  },
+  "models": {
+    "ann": {
+      "folds": 15,
+      "folds_expected": 15,
+      "mean_recall": 0.9975,
+      "worst_recall": 0.9905,
+      "mean_fpr": 0.0,
+      "per_family_mean_recall": {
+        "Ako": 0.9938,
+        "Conti": 0.9983,
+        "Maze": 0.9979,
+        "Pysa": 0.9988,
+        "Shade": 0.9987
+      },
+      "passed": true
+    },
+    "decision_tree": {
+      "folds": 15,
+      "folds_expected": 15,
+      "mean_recall": 0.9968,
+      "worst_recall": 0.9818,
+      "mean_fpr": 0.00014,
+      "per_family_mean_recall": {
+        "Ako": 1.0,
+        "Conti": 0.9956,
+        "Maze": 0.9888,
+        "Pysa": 0.9994,
+        "Shade": 1.0
+      },
+      "passed": true
+    },
+    "logistic_regression": {
+      "folds": 15,
+      "folds_expected": 15,
+      "mean_recall": 0.998,
+      "worst_recall": 0.993,
+      "mean_fpr": 0.00143,
+      "per_family_mean_recall": {
+        "Ako": 0.9947,
+        "Conti": 0.9992,
+        "Maze": 0.9989,
+        "Pysa": 0.9994,
+        "Shade": 0.9981
+      },
+      "passed": true
+    },
+    "random_forest": {
+      "folds": 15,
+      "folds_expected": 15,
+      "mean_recall": 0.9959,
+      "worst_recall": 0.9855,
+      "mean_fpr": 0.00015,
+      "per_family_mean_recall": {
+        "Ako": 0.9977,
+        "Conti": 0.9963,
+        "Maze": 0.9947,
+        "Pysa": 0.9938,
+        "Shade": 0.997
+      },
+      "passed": true
+    },
+    "svm": {
+      "folds": 15,
+      "folds_expected": 15,
+      "mean_recall": 0.9969,
+      "worst_recall": 0.9875,
+      "mean_fpr": 8e-05,
+      "per_family_mean_recall": {
+        "Ako": 0.996,
+        "Conti": 0.9982,
+        "Maze": 0.993,
+        "Pysa": 0.9982,
+        "Shade": 0.9991
+      },
+      "passed": true
+    }
+  }
+}

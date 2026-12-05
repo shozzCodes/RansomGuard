@@ -1,0 +1,33 @@
+{
+  "rule": "gate -> mean validation AP -> ties within margin broken by interpretability",
+  "mean_validation_ap": {
+    "ann": 1.0,
+    "decision_tree": 0.99898,
+    "logistic_regression": 0.99999,
+    "random_forest": 0.99985,
+    "svm": 0.99999
+  },
+  "passed_gate": [
+    "ann",
+    "decision_tree",
+    "logistic_regression",
+    "random_forest",
+    "svm"
+  ],
+  "tied_candidates": [
+    "ann",
+    "decision_tree",
+    "logistic_regression",
+    "random_forest",
+    "svm"
+  ],
+  "ap_tie_margin": 0.002,
+  "simplicity_order": [
+    "logistic_regression",
+    "decision_tree",
+    "random_forest",
+    "svm",
+    "ann"
+  ],
+  "chosen": "logistic_regression"
+}

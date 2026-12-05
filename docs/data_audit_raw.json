@@ -1,0 +1,103 @@
+{
+  "shape": [
+    58058,
+    60
+  ],
+  "n_features": 55,
+  "class_counts": {
+    "Benign": 29227,
+    "Malware": 28831
+  },
+  "type_counts": {
+    "Benign": 29227,
+    "Spyware": 9815,
+    "Ransomware": 9529,
+    "Trojan": 9487
+  },
+  "family_counts": {
+    "Ransomware/Ako": 2000,
+    "Ransomware/Conti": 1988,
+    "Ransomware/Maze": 1754,
+    "Ransomware/Pysa": 1659,
+    "Ransomware/Shade": 2128,
+    "Spyware/180solutions": 2000,
+    "Spyware/CWS": 2000,
+    "Spyware/Gator": 1995,
+    "Spyware/TIBS": 1410,
+    "Spyware/Transponder": 2410,
+    "Trojan/Emotet": 1967,
+    "Trojan/Reconyc": 1570,
+    "Trojan/Refroso": 2000,
+    "Trojan/Scar": 2000,
+    "Trojan/Zeus": 1950
+  },
+  "executables_per_family": {
+    "Ransomware/Ako": 200,
+    "Ransomware/Conti": 200,
+    "Ransomware/Maze": 176,
+    "Ransomware/Pysa": 192,
+    "Ransomware/Shade": 229,
+    "Spyware/180solutions": 200,
+    "Spyware/CWS": 200,
+    "Spyware/Gator": 216,
+    "Spyware/TIBS": 141,
+    "Spyware/Transponder": 195,
+    "Trojan/Emotet": 200,
+    "Trojan/Reconyc": 157,
+    "Trojan/Refroso": 200,
+    "Trojan/Scar": 200,
+    "Trojan/Zeus": 200
+  },
+  "dumps_per_executable": {
+    "count": 2887.0,
+    "mean": 9.99,
+    "std": 1.93,
+    "min": 1.0,
+    "25%": 10.0,
+    "50%": 10.0,
+    "75%": 10.0,
+    "max": 20.0
+  },
+  "exe_shared_across_families": 19,
+  "benign_has_group_id": false,
+  "missing_total": 0,
+  "non_numeric_after_coerce": 0,
+  "constant_cols": [
+    "pslist.nprocs64bit",
+    "handles.nport",
+    "svcscan.interactive_process_services"
+  ],
+  "negative_cols": [],
+  "dup_rows": 35,
+  "dup_by_type": {
+    "Spyware": 18,
+    "Trojan": 11,
+    "Ransomware": 6
+  },
+  "label_conflicts": 0,
+  "unparsed": 0,
+  "id_like_cols": [],
+  "class_vs_type": {
+    "Benign": {
+      "Benign": 29227,
+      "Malware": 0
+    },
+    "Ransomware": {
+      "Benign": 0,
+      "Malware": 9529
+    },
+    "Spyware": {
+      "Benign": 0,
+      "Malware": 9815
+    },
+    "Trojan": {
+      "Benign": 0,
+      "Malware": 9487
+    }
+  },
+  "dup_within_same_exe": 8,
+  "ransomware_rows": 9529,
+  "benign_rows": 29227,
+  "ransomware_dup_rows": 6,
+  "benign_dup_rows": 0
+}

@@ -1,0 +1,19 @@
+{
+  "model": "svm",
+  "family": "Maze",
+  "seed": 2,
+  "best_params": {
+    "C": 1
+  },
+  "threshold": 0.6614791820971903,
+  "default_threshold": 0.0,
+  "unseen_family_rows": 1754,
+  "recall_unseen_family": 0.991448118586089,
+  "fpr": 0.0,
+  "confusion": {
+    "tn": 4384,
+    "fp": 0,
+    "fn": 15,
+    "tp": 1739
+  }
+}

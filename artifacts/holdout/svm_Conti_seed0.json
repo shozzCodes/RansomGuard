@@ -1,0 +1,19 @@
+{
+  "model": "svm",
+  "family": "Conti",
+  "seed": 0,
+  "best_params": {
+    "C": 10
+  },
+  "threshold": 0.6675651352317208,
+  "default_threshold": 0.0,
+  "unseen_family_rows": 1987,
+  "recall_unseen_family": 0.995973829894313,
+  "fpr": 0.0,
+  "confusion": {
+    "tn": 4384,
+    "fp": 0,
+    "fn": 8,
+    "tp": 1979
+  }
+}

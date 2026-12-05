@@ -1,0 +1,20 @@
+{
+  "model": "decision_tree",
+  "family": "Conti",
+  "seed": 0,
+  "best_params": {
+    "max_depth": 5,
+    "min_samples_leaf": 5
+  },
+  "threshold": 1.0,
+  "default_threshold": 0.5,
+  "unseen_family_rows": 1987,
+  "recall_unseen_family": 0.9944640161046804,
+  "fpr": 0.0,
+  "confusion": {
+    "tn": 4384,
+    "fp": 0,
+    "fn": 11,
+    "tp": 1976
+  }
+}

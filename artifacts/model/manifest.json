@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "sha256": {
+    "model.json": "a6916df5220ee52649171a00f609c83365457cbe18d312df38fa067e114a3518",
+    "reference_stats.json": "a5c3b771eede284abb8499a6d40868bc61206226eb15b400747073734b00811e",
+    "model_card.json": "9aa80fee60d07ccf26c973e0565db41dce2a1e8f1f40700bb5f9cf52040112df"
+  }
+}

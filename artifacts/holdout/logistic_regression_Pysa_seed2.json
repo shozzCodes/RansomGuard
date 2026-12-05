@@ -1,0 +1,19 @@
+{
+  "model": "logistic_regression",
+  "family": "Pysa",
+  "seed": 2,
+  "best_params": {
+    "C": 10
+  },
+  "threshold": 2.6650968191783728e-05,
+  "default_threshold": 0.5,
+  "unseen_family_rows": 1658,
+  "recall_unseen_family": 1.0,
+  "fpr": 0.008211678832116789,
+  "confusion": {
+    "tn": 4348,
+    "fp": 36,
+    "fn": 0,
+    "tp": 1658
+  }
+}

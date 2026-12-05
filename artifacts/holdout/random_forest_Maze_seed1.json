@@ -1,0 +1,20 @@
+{
+  "model": "random_forest",
+  "family": "Maze",
+  "seed": 1,
+  "best_params": {
+    "max_depth": null,
+    "min_samples_leaf": 3
+  },
+  "threshold": 0.6757705722639932,
+  "default_threshold": 0.5,
+  "unseen_family_rows": 1754,
+  "recall_unseen_family": 0.9954389965792474,
+  "fpr": 0.0004562043795620438,
+  "confusion": {
+    "tn": 4382,
+    "fp": 2,
+    "fn": 8,
+    "tp": 1746
+  }
+}

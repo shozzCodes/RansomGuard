@@ -1,0 +1,19 @@
+{
+  "model": "logistic_regression",
+  "family": "Maze",
+  "seed": 2,
+  "best_params": {
+    "C": 10
+  },
+  "threshold": 0.3531697925860811,
+  "default_threshold": 0.5,
+  "unseen_family_rows": 1754,
+  "recall_unseen_family": 0.9982896237172177,
+  "fpr": 0.0009124087591240876,
+  "confusion": {
+    "tn": 4380,
+    "fp": 4,
+    "fn": 3,
+    "tp": 1751
+  }
+}

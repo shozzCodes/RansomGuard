@@ -1,0 +1,123 @@
+{
+  "seed": 0,
+  "shuffled_label_test_auc": {
+    "logistic_regression": {
+      "repeats": 20,
+      "mean": 0.4735,
+      "min": 0.1866,
+      "max": 0.7289
+    },
+    "random_forest": {
+      "repeats": 5,
+      "mean": 0.5487,
+      "min": 0.5373,
+      "max": 0.5683
+    }
+  },
+  "single_feature_test_auc_top10": [
+    [
+      "dlllist.avg_dlls_per_proc",
+      0.9988
+    ],
+    [
+      "svcscan.nservices",
+      0.997
+    ],
+    [
+      "svcscan.shared_process_services",
+      0.996
+    ],
+    [
+      "svcscan.kernel_drivers",
+      0.9958
+    ],
+    [
+      "handles.nsection",
+      0.994
+    ],
+    [
+      "handles.nevent",
+      0.9901
+    ],
+    [
+      "handles.nmutant",
+      0.9901
+    ],
+    [
+      "handles.nthread",
+      0.9889
+    ],
+    [
+      "handles.avg_handles_per_proc",
+      0.9888
+    ],
+    [
+      "handles.nkey",
+      0.9884
+    ]
+  ],
+  "features_with_single_auc_ge_0.99": 7,
+  "features_with_single_auc_ge_0.95": 20,
+  "family_holdout_preview": {
+    "Ako": {
+      "logistic_regression": {
+        "recall_on_unseen_family": 0.993,
+        "fpr": 0.0
+      },
+      "random_forest": {
+        "recall_on_unseen_family": 1.0,
+        "fpr": 0.0
+      }
+    },
+    "Conti": {
+      "logistic_regression": {
+        "recall_on_unseen_family": 0.998,
+        "fpr": 0.0002
+      },
+      "random_forest": {
+        "recall_on_unseen_family": 1.0,
+        "fpr": 0.0002
+      }
+    },
+    "Maze": {
+      "logistic_regression": {
+        "recall_on_unseen_family": 1.0,
+        "fpr": 0.0002
+      },
+      "random_forest": {
+        "recall_on_unseen_family": 1.0,
+        "fpr": 0.0
+      }
+    },
+    "Pysa": {
+      "logistic_regression": {
+        "recall_on_unseen_family": 1.0,
+        "fpr": 0.0002
+      },
+      "random_forest": {
+        "recall_on_unseen_family": 0.9988,
+        "fpr": 0.0
+      }
+    },
+    "Shade": {
+      "logistic_regression": {
+        "recall_on_unseen_family": 0.9967,
+        "fpr": 0.0002
+      },
+      "random_forest": {
+        "recall_on_unseen_family": 1.0,
+        "fpr": 0.0
+      }
+    }
+  },
+  "other_malware_flagged_as_ransomware": {
+    "logistic_regression": {
+      "Spyware": 0.9755,
+      "Trojan": 0.9929
+    },
+    "random_forest": {
+      "Spyware": 0.9881,
+      "Trojan": 0.9963
+    }
+  }
+}

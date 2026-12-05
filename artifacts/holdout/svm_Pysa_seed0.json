@@ -1,0 +1,19 @@
+{
+  "model": "svm",
+  "family": "Pysa",
+  "seed": 0,
+  "best_params": {
+    "C": 10
+  },
+  "threshold": 0.6880474776473833,
+  "default_threshold": 0.0,
+  "unseen_family_rows": 1658,
+  "recall_unseen_family": 0.9975874547647768,
+  "fpr": 0.0,
+  "confusion": {
+    "tn": 4384,
+    "fp": 0,
+    "fn": 4,
+    "tp": 1654
+  }
+}

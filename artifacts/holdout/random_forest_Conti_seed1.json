@@ -1,0 +1,20 @@
+{
+  "model": "random_forest",
+  "family": "Conti",
+  "seed": 1,
+  "best_params": {
+    "max_depth": null,
+    "min_samples_leaf": 3
+  },
+  "threshold": 0.7605469718190305,
+  "default_threshold": 0.5,
+  "unseen_family_rows": 1987,
+  "recall_unseen_family": 0.9964771011575239,
+  "fpr": 0.0004562043795620438,
+  "confusion": {
+    "tn": 4382,
+    "fp": 2,
+    "fn": 7,
+    "tp": 1980
+  }
+}

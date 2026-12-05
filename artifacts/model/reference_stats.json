@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "n_train_rows": 27130,
+  "features": {
+    "pslist.nproc": {
+      "min": 22.0,
+      "max": 188.0,
+      "p0_1": 22.0,
+      "p99_9": 101.0,
+      "benign_median": 42.0,
+      "benign_mad": 2.9652
+    },
+    "pslist.nppid": {
+      "min": 8.0,
+      "max": 27.0,
+      "p0_1": 8.0,
+      "p99_9": 23.0,
+      "benign_median": 12.0,
+      "benign_mad": 0.0
+    },
+    "pslist.avg_threads": {
+      "min": 1.9946809,
+      "max": 16.5,
+      "p0_1": 4.002554458,
+      "p99_9": 16.21380505600004,
+      "benign_median": 12.838417,
+      "benign_mad": 0.6998553996000009
+    },
+    "pslist.nprocs64bit": {
+      "min": 0.0,
+      "max": 0.0,
+      "p0_1": 0.0,
+      "p99_9": 0.0,
+      "benign_median": 0.0,
+      "benign_mad": 0.0
+    },
+    "pslist.avg_handlers": {
+      "min": 44.18617,
+      "max": 1087.1316,
+      "p0_1": 87.877670274,
+      "p99_9": 384.6534702200278,
+      "benign_median": 289.75443,
+      "benign_mad": 17.13160608600002
+    },
+    "dlllist.ndlls": {
+      "min": 911.0,
+      "max": 3243.0,
+      "p0_1": 924.0,
+      "p99_9": 3095.7100000000282,
+      "benign_median": 2087.0,
+      "benign_mad": 117.1254
+    },
+    "dlllist.avg_dlls_per_proc": {
+      "min": 8.632978,
+      "max": 53.17073,
+      "p0_1": 16.940594,
+      "p99_9": 52.951218,
+      "benign_median": 49.602215,
+      "benign_mad": 2.297459199000004
+    },
+    "handles.nhandles": {
+      "min": 5073.0,
+      "max": 41311.0,
+      "p0_1": 5315.258,
+      "p99_9": 17577.38800000008,
+      "benign_median": 12189.0,
+      "benign_mad": 674.583
+    },
+    "handles.avg_handles_per_proc": {
+      "min": 142.07812,
+      "max": 1087.1316,
+      "p0_1": 171.54654553,
+      "p99_9": 384.6534702200278,
+      "benign_median": 291.26746,
+      "benign_mad": 16.473465119999993
+    },
+    "handles.nport": {
+      "min": 0.0,
+      "max": 0.0,
+      "p0_1": 0.0,
+      "p99_9": 0.0,
+      "benign_median": 0.0,
+      "benign_mad": 0.0
+    },
+    "handles.nfile": {
+      "min": 406.0,
+      "max": 35242.0,
+      "p0_1": 460.516,
+      "p99_9": 7943.8430000003755,
+      "benign_median": 1080.0,
+      "benign_mad": 71.1648
+    },
+    "handles.nevent": {
+      "min": 1640.0,
+      "max": 7892.0,
+      "p0_1": 1663.258,
+      "p99_9": 6405.1940000000395,
+      "benign_median": 4331.0,
+      "benign_mad": 320.2416
+    },
+    "handles.ndesktop": {
+      "min": 23.0,
+      "max": 75.0,
+      "p0_1": 23.0,
+      "p99_9": 71.0,
+      "benign_median": 46.0,
+      "benign_mad": 2.9652
+    },
+    "handles.nkey": {
+      "min": 327.0,
+      "max": 1525.0,
+      "p0_1": 331.0,
+      "p99_9": 1485.0,
+      "benign_median": 856.0,
+      "benign_mad": 80.0604
+    },
+    "handles.nthread": {
+      "min": 469.0,
+      "max": 2006.0,
+      "p0_1": 526.0,
+      "p99_9": 1839.6130000000085,
+      "benign_median": 1170.0,
+      "benign_mad": 78.5778
+    },
+    "handles.ndirectory": {
+      "min": 61.0,
+      "max": 156.0,
+      "p0_1": 61.0,
+      "p99_9": 149.0,
+      "benign_median": 104.0,
+      "benign_mad": 4.4478
+    },
+    "handles.nsemaphore": {
+      "min": 371.0,
+      "max": 1029.0,
+      "p0_1": 379.0,
+      "p99_9": 1007.8710000000028,
+      "benign_median": 750.0,
+      "benign_mad": 26.686799999999998
+    },
+    "handles.ntimer": {
+      "min": 85.0,
+      "max": 191.0,
+      "p0_1": 85.0,
+      "p99_9": 179.0,
+      "benign_median": 142.0,
+      "benign_mad": 4.4478
+    },
+    "handles.nsection": {
+      "min": 69.0,
+      "max": 1110.0,
+      "p0_1": 70.0,
+      "p99_9": 680.7420000000056,
+      "benign_median": 415.0,
+      "benign_mad": 40.0302
+    },
+    "handles.nmutant": {
+      "min": 168.0,
+      "max": 583.0,
+      "p0_1": 168.0,
+      "p99_9": 553.0,
+      "benign_median": 366.0,
+      "benign_mad": 42.9954
+    },
+    "ldrmodules.not_in_load": {
+      "min": 7.0,
+      "max": 240.0,
+      "p0_1": 10.0,
+      "p99_9": 138.0,
+      "benign_median": 74.0,
+      "benign_mad": 13.343399999999999
+    },
+    "ldrmodules.not_in_init": {
+      "min": 18.0,
+      "max": 264.0,
+      "p0_1": 34.0,
+      "p99_9": 186.0,
+      "benign_median": 115.0,
+      "benign_mad": 16.3086
+    },
+    "ldrmodules.not_in_mem": {
+      "min": 7.0,
+      "max": 240.0,
+      "p0_1": 10.0,
+      "p99_9": 138.0,
+      "benign_median": 74.0,
+      "benign_mad": 13.343399999999999
+    },
+    "ldrmodules.not_in_load_avg": {
+      "min": 0.019488381,
+      "max": 0.43137255,
+      "p0_1": 0.020340096225,
+      "p99_9": 0.14975220380002857,
+      "benign_median": 0.03627907,
+      "benign_mad": 0.004674304214999995
+    },
+    "ldrmodules.not_in_init_avg": {
+      "min": 0.041897234,
+      "max": 0.48039216,
+      "p0_1": 0.042401776953,
+      "p99_9": 0.19186375193000121,
+      "benign_median": 0.054938167,
+      "benign_mad": 0.004701047353799992
+    },
+    "ldrmodules.not_in_mem_avg": {
+      "min": 0.019488381,
+      "max": 0.43137255,
+      "p0_1": 0.020340096225,
+      "p99_9": 0.14975220380002857,
+      "benign_median": 0.03627907,
+      "benign_mad": 0.004674304214999995
+    },
+    "malfind.ninjections": {
+      "min": 1.0,
+      "max": 119.0,
+      "p0_1": 1.0,
+      "p99_9": 114.87100000000282,
+      "benign_median": 4.0,
+      "benign_mad": 1.4826
+    },
+    "malfind.commitCharge": {
+      "min": 1.0,
+      "max": 174368.0,
+      "p0_1": 1.0,
+      "p99_9": 24758.48400000001,
+      "benign_median": 5.0,
+      "benign_mad": 1.4826
+    },
+    "malfind.protection": {
+      "min": 6.0,
+      "max": 714.0,
+      "p0_1": 6.0,
+      "p99_9": 689.2260000000169,
+      "benign_median": 24.0,
+      "benign_mad": 8.8956
+    },
+    "malfind.uniqueInjections": {
+      "min": 1.0,
+      "max": 22.6,
+      "p0_1": 1.0,
+      "p99_9": 19.166666,
+      "benign_median": 1.3333334,
+      "benign_mad": 0.12355009883999983
+    },
+    "psxview.not_in_pslist": {
+      "min": 0.0,
+      "max": 43.0,
+      "p0_1": 0.0,
+      "p99_9": 21.0,
+      "benign_median": 0.0,
+      "benign_mad": 0.0
+    },
+    "psxview.not_in_eprocess_pool": {
+      "min": 0.0,
+      "max": 1.0,
+      "p0_1": 0.0,
+      "p99_9": 1.0,
+      "benign_median": 0.0,
+      "benign_mad": 0.0
+    },
+    "psxview.not_in_ethread_pool": {
+      "min": 0.0,
+      "max": 152.0,
+      "p0_1": 0.0,
+      "p99_9": 59.0,
+      "benign_median": 0.0,
+      "benign_mad": 0.0
+    },
+    "psxview.not_in_pspcid_list": {
+      "min": 0.0,
+      "max": 43.0,
+      "p0_1": 0.0,
+      "p99_9": 22.0,
+      "benign_median": 0.0,
+      "benign_mad": 0.0
+    },
+    "psxview.not_in_csrss_handles": {
+      "min": 4.0,
+      "max": 156.0,
+      "p0_1": 4.0,
+      "p99_9": 63.0,
+      "benign_median": 4.0,
+      "benign_mad": 0.0
+    },
+    "psxview.not_in_session": {
+      "min": 2.0,
+      "max": 45.0,
+      "p0_1": 2.0,
+      "p99_9": 23.0,
+      "benign_median": 2.0,
+      "benign_mad": 0.0
+    },
+    "psxview.not_in_deskthrd": {
+      "min": 4.0,
+      "max": 158.0,
+      "p0_1": 4.0,
+      "p99_9": 65.0,
+      "benign_median": 6.0,
+      "benign_mad": 0.0
+    },
+    "psxview.not_in_pslist_false_avg": {
+      "min": 0.0,
+      "max": 0.55128205,
+      "p0_1": 0.0,
+      "p99_9": 0.3228642915600046,
+      "benign_median": 0.003209085,
+      "benign_mad": 0.004757789421
+    },
+    "psxview.not_in_eprocess_pool_false_avg": {
+      "min": 0.0,
+      "max": 0.027777778,
+      "p0_1": 0.0,
+      "p99_9": 0.021276595,
+      "benign_median": 0.0,
+      "benign_mad": 0.0
+    },
+    "psxview.not_in_ethread_pool_false_avg": {
+      "min": 0.0,
+      "max": 0.8,
+      "p0_1": 0.0,
+      "p99_9": 0.57843137,
+      "benign_median": 0.012919238,
+      "benign_mad": 0.0191540622588
+    },
+    "psxview.not_in_pspcid_list_false_avg": {
+      "min": 0.0,
+      "max": 1.0,
+      "p0_1": 0.0,
+      "p99_9": 0.33333334,
+      "benign_median": 0.003209085,
+      "benign_mad": 0.004757789421
+    },
+    "psxview.not_in_csrss_handles_false_avg": {
+      "min": 0.0625,
+      "max": 0.8210526,
+      "p0_1": 0.06473442153999999,
+      "p99_9": 0.61764705,
+      "benign_median": 0.10638298,
+      "benign_mad": 0.01987837462799999
+    },
+    "psxview.not_in_session_false_avg": {
+      "min": 0.012987013,
+      "max": 0.5769231,
+      "p0_1": 0.028156444534,
+      "p99_9": 0.35671759441000933,
+      "benign_median": 0.051282052,
+      "benign_mad": 0.011037653066999996
+    },
+    "psxview.not_in_deskthrd_false_avg": {
+      "min": 0.09375,
+      "max": 0.83157897,
+      "p0_1": 0.09872612766,
+      "p99_9": 0.6817663033000012,
+      "benign_median": 0.15384616,
+      "benign_mad": 0.02301985576800002
+    },
+    "modules.nmodules": {
+      "min": 137.0,
+      "max": 138.0,
+      "p0_1": 137.0,
+      "p99_9": 138.0,
+      "benign_median": 138.0,
+      "benign_mad": 0.0
+    },
+    "svcscan.nservices": {
+      "min": 94.0,
+      "max": 395.0,
+      "p0_1": 339.0,
+      "p99_9": 395.0,
+      "benign_median": 395.0,
+      "benign_mad": 0.0
+    },
+    "svcscan.kernel_drivers": {
+      "min": 55.0,
+      "max": 222.0,
+      "p0_1": 197.0,
+      "p99_9": 222.0,
+      "benign_median": 222.0,
+      "benign_mad": 0.0
+    },
+    "svcscan.fs_drivers": {
+      "min": 6.0,
+      "max": 26.0,
+      "p0_1": 24.0,
+      "p99_9": 26.0,
+      "benign_median": 26.0,
+      "benign_mad": 0.0
+    },
+    "svcscan.process_services": {
+      "min": 7.0,
+      "max": 27.0,
+      "p0_1": 19.129,
+      "p99_9": 27.0,
+      "benign_median": 27.0,
+      "benign_mad": 0.0
+    },
+    "svcscan.shared_process_services": {
+      "min": 26.0,
+      "max": 118.0,
+      "p0_1": 105.129,
+      "p99_9": 118.0,
+      "benign_median": 118.0,
+      "benign_mad": 0.0
+    },
+    "svcscan.interactive_process_services": {
+      "min": 0.0,
+      "max": 0.0,
+      "p0_1": 0.0,
+      "p99_9": 0.0,
+      "benign_median": 0.0,
+      "benign_mad": 0.0
+    },
+    "svcscan.nactive": {
+      "min": 30.0,
+      "max": 129.0,
+      "p0_1": 107.129,
+      "p99_9": 129.0,
+      "benign_median": 123.0,
+      "benign_mad": 1.4826
+    },
+    "callbacks.ncallbacks": {
+      "min": 50.0,
+      "max": 89.0,
+      "p0_1": 54.0,
+      "p99_9": 88.0,
+      "benign_median": 88.0,
+      "benign_mad": 0.0
+    },
+    "callbacks.nanonymous": {
+      "min": 0.0,
+      "max": 1.0,
+      "p0_1": 0.0,
+      "p99_9": 0.0,
+      "benign_median": 0.0,
+      "benign_mad": 0.0
+    },
+    "callbacks.ngeneric": {
+      "min": 8.0,
+      "max": 8.0,
+      "p0_1": 8.0,
+      "p99_9": 8.0,
+      "benign_median": 8.0,
+      "benign_mad": 0.0
+    }
+  }
+}

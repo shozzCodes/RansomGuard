@@ -1,0 +1,7 @@
+# Added to as Phases 1-4 need them (see CLAUDE.md section 4)
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+joblib>=1.4
+pyyaml>=6
+matplotlib>=3.9

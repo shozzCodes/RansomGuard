@@ -1,0 +1,20 @@
+{
+  "model": "decision_tree",
+  "family": "Maze",
+  "seed": 1,
+  "best_params": {
+    "max_depth": 5,
+    "min_samples_leaf": 1
+  },
+  "threshold": 1.0,
+  "default_threshold": 0.5,
+  "unseen_family_rows": 1754,
+  "recall_unseen_family": 0.9817559863169898,
+  "fpr": 0.0004562043795620438,
+  "confusion": {
+    "tn": 4382,
+    "fp": 2,
+    "fn": 32,
+    "tp": 1722
+  }
+}

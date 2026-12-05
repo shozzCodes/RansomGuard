@@ -1,0 +1,78 @@
+# Central experiment config (CLAUDE.md section 4). Values come from the paper unless noted.
+seeds: [0, 1, 2, 3, 4]          # >= 5 seeds, report mean +/- std (paper 5.2 step 8)
+
+dataset:
+  name: CIC-MalMem-2022
+  path: data/raw/malmem.csv                   # verified in Phase 1 (58,058 rows, 57 columns)
+  label_column: Class                         # verified: values Benign / Malware (NOT ransomware-specific)
+  category_column: Category                   # verified: "Benign" or "<Type>-<Family>-<exe_id>-<run>.raw"
+  positive_class: Ransomware                  # derived from the Category type, not from Class
+
+task:
+  name: benign_vs_ransomware     # spyware and Trojan rows are excluded from the primary task
+  dedupe_exact_feature_rows: true
+
+grouping:
+  malware: executable_id         # all dumps of one executable stay in one subset
+  benign: row                    # DECISION (user): benign rows split row-level; no session assumption
+  shared_executable_policy: keep_together   # DECISION (user): never drop; shared ids stay in one subset
+
+preprocess:
+  corr_threshold: null           # e.g. 0.95 to enable correlation pruning (fit on train only)
+
+split:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  stratify: true
+
+threshold:
+  default: 0.5      # reported for reference; the headline threshold is chosen on VALIDATION only
+  rule: max_recall_at_fpr   # highest validation recall whose validation FPR <= target_fpr
+  target_fpr: 0.01          # ASSUMPTION (not from the paper): editable, change and re-run
+
+baselines:
+  models: [logistic_regression, decision_tree, random_forest, svm, ann]
+  selection_metric: average_precision   # hyperparameters picked on VALIDATION with this metric
+  grids:
+    logistic_regression: {C: [0.01, 0.1, 1, 10]}
+    decision_tree: {max_depth: [5, 10, 20, null], min_samples_leaf: [1, 5]}
+    random_forest: {max_depth: [null, 20], min_samples_leaf: [1, 3]}
+    svm: {C: [1, 10]}
+    ann: {dropout: [0.2, 0.3], lr: [0.001, 0.0005]}
+  fixed:
+    random_forest: {n_estimators: 200}
+    ann: {hidden: [128, 64, 32], batch_size: 256, max_epochs: 100, patience: 10}
+
+ann:                # starting points, to be tuned on validation (paper Table 3)
+  hidden_units: [128, 64, 32]
+  dropout: 0.3
+  learning_rate: 0.001
+  batch_size: 256
+  max_epochs: 100
+  early_stopping_patience: 10
+
+# Declared BEFORE the hold-out results were computed (Phase 4).
+gate:
+  holdout_seeds: [0, 1, 2]
+  min_mean_recall: 0.99       # mean over held-out families and seeds
+  min_worst_recall: 0.98      # worst single (family, seed)
+  max_mean_fpr: 0.01
+
+selection:
+  # 1) model must pass the gate  2) rank by mean validation average precision (primary protocol)
+  # 3) candidates within ap_tie_margin of the best are ties: pick the most interpretable.
+  ap_tie_margin: 0.002
+  simplicity_order: [logistic_regression, decision_tree, random_forest, svm, ann]
+
+bands:
+  review_fpr: 0.02      # ASSUMPTION (alert volume): "Needs review" starts at the most sensitive threshold
+                        # whose validation FPR is <= 2%. Chosen on VALIDATION. Editable.
+
+bundle:
+  version: "0.1.0"
+  seed: 0               # the shipped model is the seed-0 model: trained on train, tuned on validation
+  verdict_labels:
+    high: "Malware-like profile"
+    review: "Needs review"
+    low: "No malware indicators found"

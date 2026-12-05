@@ -1,0 +1,20 @@
+{
+  "model": "random_forest",
+  "family": "Pysa",
+  "seed": 2,
+  "best_params": {
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "threshold": 0.915,
+  "default_threshold": 0.5,
+  "unseen_family_rows": 1658,
+  "recall_unseen_family": 0.985524728588661,
+  "fpr": 0.0,
+  "confusion": {
+    "tn": 4384,
+    "fp": 0,
+    "fn": 24,
+    "tp": 1634
+  }
+}

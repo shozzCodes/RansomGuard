@@ -1,0 +1,56 @@
+{
+  "seed": 0,
+  "mode": "primary",
+  "task": {
+    "rows_after_filter_and_dedupe": 38750,
+    "n_features": 55,
+    "excluded_other_types": 19302,
+    "duplicates_removed_by_type": {
+      "Ransomware": 6
+    },
+    "positives": 9523,
+    "negatives": 29227,
+    "executables": 997,
+    "executables_spanning_multiple_families": 0,
+    "benign_grouping": "row",
+    "malware_grouping": "executable_id",
+    "dataset_sha256": "5ade1609e2b33b29855875d3aea6f66a1607b1ef0c853a02a64ce7d00faf3453"
+  },
+  "subsets": {
+    "train": {
+      "rows": 27130,
+      "ransomware": 6671,
+      "benign": 20459,
+      "groups": 21157,
+      "fraction_of_rows": 0.7001
+    },
+    "val": {
+      "rows": 5808,
+      "ransomware": 1424,
+      "benign": 4384,
+      "groups": 4533,
+      "fraction_of_rows": 0.1499
+    },
+    "test": {
+      "rows": 5812,
+      "ransomware": 1428,
+      "benign": 4384,
+      "groups": 4534,
+      "fraction_of_rows": 0.15
+    }
+  },
+  "group_overlap_check": "passed",
+  "preprocessing": {
+    "fitted_on_rows": 27130,
+    "features_in": 55,
+    "features_out": 51,
+    "dropped_constant": [
+      "pslist.nprocs64bit",
+      "handles.nport",
+      "svcscan.interactive_process_services",
+      "callbacks.ngeneric"
+    ],
+    "dropped_correlated": [],
+    "corr_threshold": null
+  }
+}

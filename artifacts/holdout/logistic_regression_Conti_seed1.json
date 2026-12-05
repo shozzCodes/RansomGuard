@@ -1,0 +1,19 @@
+{
+  "model": "logistic_regression",
+  "family": "Conti",
+  "seed": 1,
+  "best_params": {
+    "C": 10
+  },
+  "threshold": 0.8143263260847063,
+  "default_threshold": 0.5,
+  "unseen_family_rows": 1987,
+  "recall_unseen_family": 0.9994967287367891,
+  "fpr": 0.0006843065693430657,
+  "confusion": {
+    "tn": 4381,
+    "fp": 3,
+    "fn": 1,
+    "tp": 1986
+  }
+}

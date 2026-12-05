@@ -1,0 +1,20 @@
+{
+  "model": "ann",
+  "family": "Shade",
+  "seed": 0,
+  "best_params": {
+    "dropout": 0.2,
+    "lr": 0.001
+  },
+  "threshold": 0.999518752513394,
+  "default_threshold": 0.5,
+  "unseen_family_rows": 2125,
+  "recall_unseen_family": 0.9962352941176471,
+  "fpr": 0.0,
+  "confusion": {
+    "tn": 4384,
+    "fp": 0,
+    "fn": 8,
+    "tp": 2117
+  }
+}

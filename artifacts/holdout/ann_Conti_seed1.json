@@ -1,0 +1,20 @@
+{
+  "model": "ann",
+  "family": "Conti",
+  "seed": 1,
+  "best_params": {
+    "dropout": 0.3,
+    "lr": 0.001
+  },
+  "threshold": 0.9711940335455851,
+  "default_threshold": 0.5,
+  "unseen_family_rows": 1987,
+  "recall_unseen_family": 0.9994967287367891,
+  "fpr": 0.0,
+  "confusion": {
+    "tn": 4384,
+    "fp": 0,
+    "fn": 1,
+    "tp": 1986
+  }
+}

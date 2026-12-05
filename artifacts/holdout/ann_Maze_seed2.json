@@ -1,0 +1,20 @@
+{
+  "model": "ann",
+  "family": "Maze",
+  "seed": 2,
+  "best_params": {
+    "dropout": 0.2,
+    "lr": 0.001
+  },
+  "threshold": 0.9484538892615354,
+  "default_threshold": 0.5,
+  "unseen_family_rows": 1754,
+  "recall_unseen_family": 0.9937286202964652,
+  "fpr": 0.0,
+  "confusion": {
+    "tn": 4384,
+    "fp": 0,
+    "fn": 11,
+    "tp": 1743
+  }
+}

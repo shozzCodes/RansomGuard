@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+# Node
+node_modules/
+frontend/dist/
+# Env / secrets
+.env
+# Data (never commit the raw dataset)
+data/raw/*
+!data/raw/.gitkeep
+# Large generated artifacts (small ones may be committed deliberately)
+artifacts/*.keras
+artifacts/*.joblib
+artifacts/baselines/
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
