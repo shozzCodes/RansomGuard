@@ -2,8 +2,13 @@
 
 from __future__ import annotations
 
+import os
+import tempfile
+
 import numpy as np
 import pandas as pd
+
+from ml.data import load_task
 
 FEATS = [f"f{i}" for i in range(6)]
 
@@ -27,9 +32,6 @@ def make_csv_frame(n_exe_per_family=12, dumps=10, n_benign=400, seed=0, shared_e
 
 
 def make_task(**kw):
-    from ml.data import load_task
-    import tempfile, os
-
     df = make_csv_frame(**kw)
     with tempfile.TemporaryDirectory() as d:
         p = os.path.join(d, "x.csv")

@@ -15,7 +15,6 @@ import time
 from pathlib import Path
 
 import joblib
-import numpy as np
 from sklearn.metrics import average_precision_score
 
 from ml.config import load_config

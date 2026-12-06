@@ -36,7 +36,7 @@ bundle:
 	$(PY) -m ml.holdout && $(PY) -m ml.select_model && $(PY) -m ml.export
 
 api:
-	@echo "API arrives in Phase 5."
+	RG_COOKIE_SECURE=0 $(PY) -m uvicorn backend.app.main:create_app --factory --reload --port 8000
 
 web:
 	@echo "Frontend arrives in Phase 6."

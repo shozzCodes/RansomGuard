@@ -12,7 +12,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install ruff black pytest httpx pyyaml
+      - run: pip install -r requirements-dev.txt
       - run: ruff check ml backend
       - run: black --check ml backend
       - run: make test-py

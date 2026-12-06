@@ -78,7 +78,8 @@ training data (probability 0.97, above the 0.xx threshold)"*, never *"this machi
 | Topic | Choice |
 |---|---|
 | Stack | Python 3.11 + FastAPI, React + Vite + TypeScript, Docker Compose |
-| Persistence | SQLite via SQLAlchemy 2 + Alembic migrations (Postgres-ready, not v1) |
+| Persistence | SQLite via stdlib `sqlite3` + checksummed SQL migrations (changed from SQLAlchemy/Alembic: not installable in the build sandbox; SQL is confined to 3 modules, so a later switch is contained) |
+| Passwords / auth | scrypt (stdlib, N=2^15 r=8 p=3, self-describing hashes) instead of Argon2; single admin, HttpOnly SameSite=Strict session cookie, CSRF token + Origin check; limiter and lockout implemented in-house |
 | Batch scans | In-process background worker with progress tracking (no Celery/Redis in v1) |
 | Reports | Server-side PDF (ReportLab) and CSV; HTML print view is not enough |
 | Benign grouping | Row-level stratified; no session assumption |
@@ -86,9 +87,7 @@ training data (probability 0.97, above the 0.xx threshold)"*, never *"this machi
 | Metrics in UI | Internal only; no Research Explorer |
 
 **Open (ask the user before the phase that needs them)**
-1. **Authentication (needed by Phase 5).** Recommended: single admin account created on first run, session
-   cookie (HttpOnly, SameSite=Strict), Argon2 password hashing, CSRF protection, login rate limiting.
-   Alternative: no login, bind to localhost only.
+1. ~~Authentication~~ **RESOLVED (user): single admin account with login** (implemented in Phase 5).
 2. ~~Shipped model~~ **RESOLVED by the pre-declared rule:** all five models pass the hold-out gate and tie on
    validation; Logistic Regression wins the interpretability tie-break (override possible, see Phase 4 notes).
 3. **Deployment target (Phase 9).** Default: `docker compose up` self-hosted.
@@ -121,11 +120,11 @@ ransomguard/
 ├── backend/
 │   ├── app/
 │   │   ├── main.py             # app factory, middleware, lifespan (load bundle, run migrations)
-│   │   ├── api/v1/             # scans, batches, history, reports, settings, dashboard, auth, health
-│   │   ├── core/               # config, security, logging, errors
-│   │   ├── db/                 # models, session, migrations/ (Alembic)
-│   │   ├── schemas/            # Pydantic request/response models
-│   │   ├── services/           # inference, explanation, ingestion/validation, batch_worker, reports, retention
+│   │   │   ├── config.py errors.py logging_setup.py security.py db.py migrations/*.sql   (done)
+│   │   ├── auth.py ingest.py model_service.py scans.py context.py                 (done)
+│   │   ├── api/                # deps, middleware, routes, schemas (thin HTTP layer, Phase 5)
+│   │   ├── main.py             # create_app factory
+│   │   ├── csvio.py batches.py app_settings.py dashboard.py retention.py reports.py        (done, Phase 6)
 │   │   └── data/feature_dictionary.json   # plain-language description of each of the 55 features
 │   └── tests/
 ├── frontend/
@@ -277,8 +276,8 @@ look templated.
 | 3 | Baselines (multi-seed), internal metrics, sanity checks | done (see `docs/baseline_findings.md`) |
 | 4 | ANN, family hold-out gate, 3-class spike, model selection, explanations, input-range stats, **product model bundle** | done (`artifacts/model/`, `docs/model_bundle.md`) |
 
-| 5 | Backend core: DB, migrations, inference, `/scans`, validation, security middleware, (auth) | |
-| 6 | Backend jobs and reporting: batches, history, dashboard summary, settings, PDF/CSV reports, retention | |
+| 5 | Backend core: DB, migrations, inference, `/scans`, validation, security middleware, auth | core done and tested (101 tests); HTTP layer written, **not executed yet** (see `docs/security.md`) |
+| 6 | Backend jobs and reporting: batches, history, dashboard summary, settings, PDF/CSV reports, retention | core done and tested (158 tests); HTTP routes written, **not executed yet** |
 | 7 | Frontend shell + Dashboard + Analyze + Scan Detail | |
 | 8 | Frontend Batch Scan + History + Reports + Settings | |
 | 9 | Hardening and ship: security review, e2e tests, Docker, docs, README, release | |
@@ -354,3 +353,29 @@ Ransomware and removing 6 exact duplicates: **29,227 benign / 9,523 ransomware (
 - Bundle v0.1.0 exported: thresholds on logit scale 1.846 / -6.833, review band holds 90 test rows (all
   benign). Bundle test reproduces the recorded test result exactly.
 - Phase log: 0-4 done. Next: Phase 5 (backend core). Open before Phase 5: authentication choice.
+
+### Phase 5 findings (backend core; details in `docs/api.md`, `docs/security.md`)
+- Core (config, security, DB+migrations, auth/sessions, ingest, model service, scans) verified by 101 tests,
+  including exact numeric parity with the reference scorer, lockout and expiry behaviour, tamper detection,
+  and "no values in logs".
+- A real bug was found and fixed by the tests: an expired session's row was rolled back together with the error.
+- The FastAPI layer (`main.py`, `api/*`, `tests/test_api.py`) has never run: FastAPI is not installable in the
+  build sandbox. First thing to do on a machine with network: `pip install -r requirements-dev.txt && make test`.
+- First-run flow: `GET /auth/status` -> `POST /auth/setup` -> `POST /auth/login` -> use the returned `csrf_token`
+  on every POST/DELETE.
+- Phase log: 0-5 done (5 pending first real run of the HTTP tests). Next: Phase 6 (batches, history, dashboard
+  summary, settings, reports, retention).
+
+### Phase 6 findings (backend jobs and reporting; API in `docs/api.md`)
+- Built and tested in the core (158 tests): strict CSV batch parsing, bounded queue + worker with progress/cancel,
+  per-row error isolation, restart recovery, history search/filter/bulk delete/wipe, dashboard summary, guarded
+  threshold override, retention job, PDF (ReportLab) and spreadsheet-safe CSV reports.
+- Bugs found by the tests while building: a nested database connection deadlocking `create()` (read settings before
+  opening the write transaction); filename sanitiser let a leading `-` through.
+- Design points: batch rows go into `scans` with `batch_id` (one history for everything); explanations for a "low"
+  verdict list only what made it look benign; reports and exports never contain the full feature vector.
+- HTTP routes (`api/routes_data.py`) and `tests/test_api_phase6.py` have never run (FastAPI not installable in the
+  build sandbox). First step on a machine with network: `python tasks.py test`, then
+  `python scripts/try_api.py --batch --csv data\raw\malmem.csv --n 10`.
+- Phase log: 0-6 done (5 and 6 pending first real run of the HTTP tests). Next: Phase 7 (frontend shell, Dashboard,
+  Analyze, Scan Detail).

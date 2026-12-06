@@ -1,10 +1,8 @@
-# Used from Phase 5
-fastapi>=0.111
+# Backend runtime (Phase 5+). Password hashing (scrypt), sessions, rate limiting and migrations are
+# implemented with the standard library on purpose: fewer dependencies to audit.
+fastapi>=0.115
 uvicorn[standard]>=0.30
 pydantic>=2.7
-pydantic-settings>=2.3
-python-multipart>=0.0.9
-slowapi>=0.1.9
-pandas>=2.2
 numpy>=1.26
-joblib>=1.4
+python-multipart>=0.0.9   # CSV upload (Phase 6)
+reportlab>=4.0            # PDF reports (Phase 6)

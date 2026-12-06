@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 import sklearn
 
-from ml.bundle import LinearScorer, write_bundle
+from ml.bundle import write_bundle
 from ml.config import load_config
 from ml.data import load_task
 from ml.evaluate import evaluate, lowest_threshold_at_fpr, select_threshold
@@ -87,7 +87,7 @@ def main(out: str = "artifacts/model") -> None:
         "schema_version": 1,
         "model_name": "RansomGuard linear model", "model_type": name,
         "version": cfg["bundle"]["version"],
-        "created_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "created_utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
         "verdict_labels": cfg["bundle"]["verdict_labels"],
         "thresholds": {
             "score": "logit (log-odds of the malware-like class)",

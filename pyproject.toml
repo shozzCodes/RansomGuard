@@ -8,6 +8,14 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "N"]
+ignore = [
+    "E501",  # line length is handled by black
+    "N803",  # X / Xtr / Z: the standard scikit-learn name for a feature matrix
+    "N806",  # same convention for local variables (X, Xi, gW ...)
+]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Header"]
 
 [tool.mypy]
 python_version = "3.11"
@@ -16,4 +24,5 @@ check_untyped_defs = true
 
 [tool.pytest.ini_options]
 testpaths = ["ml/tests", "backend/tests"]
+pythonpath = ["."]
 addopts = "-q"

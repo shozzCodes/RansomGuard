@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "note": "Plain-language summaries of the 55 features of CIC-MalMem-2022 (VolMemLyzer). Wording is a simplification; exact definitions are those of the feature extractor. Have a domain expert review before publishing documentation.",
+  "features": {
+    "pslist.nproc": {
+      "group": "Processes",
+      "label": "Number of processes",
+      "description": "How many processes were running in the memory snapshot."
+    },
+    "pslist.nppid": {
+      "group": "Processes",
+      "label": "Distinct parent processes",
+      "description": "How many different parent processes the running processes were started by."
+    },
+    "pslist.avg_threads": {
+      "group": "Processes",
+      "label": "Average threads per process",
+      "description": "The average number of threads each process was running."
+    },
+    "pslist.nprocs64bit": {
+      "group": "Processes",
+      "label": "64-bit processes",
+      "description": "How many of the processes were 64-bit programs."
+    },
+    "pslist.avg_handlers": {
+      "group": "Processes",
+      "label": "Average handles per process (process list)",
+      "description": "The average number of open handles per process, taken from the process list."
+    },
+    "dlllist.ndlls": {
+      "group": "Loaded libraries (DLLs)",
+      "label": "Total DLLs loaded",
+      "description": "The total number of DLL libraries loaded across all processes."
+    },
+    "dlllist.avg_dlls_per_proc": {
+      "group": "Loaded libraries (DLLs)",
+      "label": "Average DLLs per process",
+      "description": "The average number of DLL libraries each process had loaded."
+    },
+    "handles.nhandles": {
+      "group": "Open handles",
+      "label": "Total open handles",
+      "description": "The total number of open handles (references to system resources) across all processes."
+    },
+    "handles.avg_handles_per_proc": {
+      "group": "Open handles",
+      "label": "Average handles per process",
+      "description": "The average number of open handles per process."
+    },
+    "handles.nport": {
+      "group": "Open handles",
+      "label": "Port handles",
+      "description": "The number of handles to communication ports."
+    },
+    "handles.nfile": {
+      "group": "Open handles",
+      "label": "File handles",
+      "description": "The number of handles to open files."
+    },
+    "handles.nevent": {
+      "group": "Open handles",
+      "label": "Event handles",
+      "description": "The number of handles to event objects used for signalling between threads."
+    },
+    "handles.ndesktop": {
+      "group": "Open handles",
+      "label": "Desktop handles",
+      "description": "The number of handles to desktop objects."
+    },
+    "handles.nkey": {
+      "group": "Open handles",
+      "label": "Registry key handles",
+      "description": "The number of handles to Windows registry keys."
+    },
+    "handles.nthread": {
+      "group": "Open handles",
+      "label": "Thread handles",
+      "description": "The number of handles to threads."
+    },
+    "handles.ndirectory": {
+      "group": "Open handles",
+      "label": "Directory handles",
+      "description": "The number of handles to object directories."
+    },
+    "handles.nsemaphore": {
+      "group": "Open handles",
+      "label": "Semaphore handles",
+      "description": "The number of handles to semaphores used to limit concurrent access."
+    },
+    "handles.ntimer": {
+      "group": "Open handles",
+      "label": "Timer handles",
+      "description": "The number of handles to timers."
+    },
+    "handles.nsection": {
+      "group": "Open handles",
+      "label": "Section handles",
+      "description": "The number of handles to shared memory sections."
+    },
+    "handles.nmutant": {
+      "group": "Open handles",
+      "label": "Mutex handles",
+      "description": "The number of handles to mutexes (locks that stop two things running at once)."
+    },
+    "ldrmodules.not_in_load": {
+      "group": "Hidden or unlinked libraries",
+      "label": "Libraries missing from load list",
+      "description": "The number of DLL libraries that a process has in memory but that are missing from the loader's load-order list, which can indicate hidden or unlinked libraries."
+    },
+    "ldrmodules.not_in_init": {
+      "group": "Hidden or unlinked libraries",
+      "label": "Libraries missing from init list",
+      "description": "The number of DLL libraries that a process has in memory but that are missing from the loader's initialisation-order list."
+    },
+    "ldrmodules.not_in_mem": {
+      "group": "Hidden or unlinked libraries",
+      "label": "Libraries missing from memory list",
+      "description": "The number of DLL libraries that a process has in memory but that are missing from the loader's memory-order list."
+    },
+    "ldrmodules.not_in_load_avg": {
+      "group": "Hidden or unlinked libraries",
+      "label": "Average missing from load list",
+      "description": "The per-process average of libraries missing from the load-order list."
+    },
+    "ldrmodules.not_in_init_avg": {
+      "group": "Hidden or unlinked libraries",
+      "label": "Average missing from init list",
+      "description": "The per-process average of libraries missing from the initialisation-order list."
+    },
+    "ldrmodules.not_in_mem_avg": {
+      "group": "Hidden or unlinked libraries",
+      "label": "Average missing from memory list",
+      "description": "The per-process average of libraries missing from the memory-order list."
+    },
+    "malfind.ninjections": {
+      "group": "Possible code injection",
+      "label": "Suspicious memory regions",
+      "description": "The number of memory regions flagged as possible injected code (executable memory not backed by a normal file)."
+    },
+    "malfind.commitCharge": {
+      "group": "Possible code injection",
+      "label": "Suspicious memory size",
+      "description": "The amount of memory committed by the flagged suspicious regions."
+    },
+    "malfind.protection": {
+      "group": "Possible code injection",
+      "label": "Risky memory protection",
+      "description": "How many flagged regions use risky memory protection settings (for example, both writable and executable)."
+    },
+    "malfind.uniqueInjections": {
+      "group": "Possible code injection",
+      "label": "Distinct suspicious regions",
+      "description": "The number of distinct suspicious memory regions, as defined by the feature extractor."
+    },
+    "psxview.not_in_pslist": {
+      "group": "Hidden processes",
+      "label": "Missing from process list",
+      "description": "Processes that appear in some process-listing methods but are missing from the active process list. Processes hidden from one view but present in others can indicate concealment."
+    },
+    "psxview.not_in_eprocess_pool": {
+      "group": "Hidden processes",
+      "label": "Missing from kernel process pool scan",
+      "description": "Processes that appear in some process-listing methods but are missing from the kernel process pool scan. Processes hidden from one view but present in others can indicate concealment."
+    },
+    "psxview.not_in_ethread_pool": {
+      "group": "Hidden processes",
+      "label": "Missing from kernel thread pool scan",
+      "description": "Processes that appear in some process-listing methods but are missing from the kernel thread pool scan. Processes hidden from one view but present in others can indicate concealment."
+    },
+    "psxview.not_in_pspcid_list": {
+      "group": "Hidden processes",
+      "label": "Missing from process ID table",
+      "description": "Processes that appear in some process-listing methods but are missing from the process ID table. Processes hidden from one view but present in others can indicate concealment."
+    },
+    "psxview.not_in_csrss_handles": {
+      "group": "Hidden processes",
+      "label": "Missing from csrss handle table",
+      "description": "Processes that appear in some process-listing methods but are missing from the handle table of the csrss system process. Processes hidden from one view but present in others can indicate concealment."
+    },
+    "psxview.not_in_session": {
+      "group": "Hidden processes",
+      "label": "Missing from session process list",
+      "description": "Processes that appear in some process-listing methods but are missing from the session process list. Processes hidden from one view but present in others can indicate concealment."
+    },
+    "psxview.not_in_deskthrd": {
+      "group": "Hidden processes",
+      "label": "Missing from desktop thread list",
+      "description": "Processes that appear in some process-listing methods but are missing from the desktop thread list. Processes hidden from one view but present in others can indicate concealment."
+    },
+    "psxview.not_in_pslist_false_avg": {
+      "group": "Hidden processes",
+      "label": "Average missing from process list",
+      "description": "The per-process average of the same check: how often processes were missing from the active process list."
+    },
+    "psxview.not_in_eprocess_pool_false_avg": {
+      "group": "Hidden processes",
+      "label": "Average missing from kernel process pool scan",
+      "description": "The per-process average of the same check: how often processes were missing from the kernel process pool scan."
+    },
+    "psxview.not_in_ethread_pool_false_avg": {
+      "group": "Hidden processes",
+      "label": "Average missing from kernel thread pool scan",
+      "description": "The per-process average of the same check: how often processes were missing from the kernel thread pool scan."
+    },
+    "psxview.not_in_pspcid_list_false_avg": {
+      "group": "Hidden processes",
+      "label": "Average missing from process ID table",
+      "description": "The per-process average of the same check: how often processes were missing from the process ID table."
+    },
+    "psxview.not_in_csrss_handles_false_avg": {
+      "group": "Hidden processes",
+      "label": "Average missing from csrss handle table",
+      "description": "The per-process average of the same check: how often processes were missing from the handle table of the csrss system process."
+    },
+    "psxview.not_in_session_false_avg": {
+      "group": "Hidden processes",
+      "label": "Average missing from session process list",
+      "description": "The per-process average of the same check: how often processes were missing from the session process list."
+    },
+    "psxview.not_in_deskthrd_false_avg": {
+      "group": "Hidden processes",
+      "label": "Average missing from desktop thread list",
+      "description": "The per-process average of the same check: how often processes were missing from the desktop thread list."
+    },
+    "modules.nmodules": {
+      "group": "Kernel modules",
+      "label": "Kernel modules loaded",
+      "description": "The number of kernel modules (drivers and system components) loaded in memory."
+    },
+    "svcscan.nservices": {
+      "group": "Windows services",
+      "label": "Total services",
+      "description": "The total number of Windows services found in memory."
+    },
+    "svcscan.kernel_drivers": {
+      "group": "Windows services",
+      "label": "Kernel driver services",
+      "description": "The number of services that are kernel drivers."
+    },
+    "svcscan.fs_drivers": {
+      "group": "Windows services",
+      "label": "File system driver services",
+      "description": "The number of services that are file system drivers."
+    },
+    "svcscan.process_services": {
+      "group": "Windows services",
+      "label": "Process services",
+      "description": "The number of services that run in their own process."
+    },
+    "svcscan.shared_process_services": {
+      "group": "Windows services",
+      "label": "Shared-process services",
+      "description": "The number of services that share a process with other services."
+    },
+    "svcscan.interactive_process_services": {
+      "group": "Windows services",
+      "label": "Interactive services",
+      "description": "The number of services allowed to interact with the desktop."
+    },
+    "svcscan.nactive": {
+      "group": "Windows services",
+      "label": "Active services",
+      "description": "The number of services that were running."
+    },
+    "callbacks.ncallbacks": {
+      "group": "System callbacks",
+      "label": "Registered callbacks",
+      "description": "The number of kernel callbacks registered in the system."
+    },
+    "callbacks.nanonymous": {
+      "group": "System callbacks",
+      "label": "Anonymous callbacks",
+      "description": "The number of callbacks that cannot be tied to a named module."
+    },
+    "callbacks.ngeneric": {
+      "group": "System callbacks",
+      "label": "Generic callbacks",
+      "description": "The number of generic-type kernel callbacks."
+    }
+  }
+}

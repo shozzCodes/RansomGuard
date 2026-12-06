@@ -60,7 +60,7 @@ def aggregate(runs_dir: str | Path = "artifacts/runs", out: str | Path | None = 
 
 if __name__ == "__main__":
     r = aggregate(out="artifacts/metrics.json")
-    for n, e in r["models"].items():
+    for e in r["models"].values():
         t = e["test_tuned"]
         rec, fpr = t["recall"], t["fpr"]
         print(

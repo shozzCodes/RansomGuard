@@ -1,9 +1,9 @@
 import os
 import tempfile
-
-import pandas as pd
 import unittest
 from pathlib import Path
+
+import pandas as pd
 
 from ml.data import load_task
 from ml.tests.helpers import make_csv_frame, make_task
