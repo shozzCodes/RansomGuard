@@ -1,16 +1,21 @@
 """Cross-platform replacement for the Makefile (works on Windows PowerShell, macOS, Linux).
 
 Usage:  python tasks.py <task> [--dry-run]
-Tasks:  setup lint format test prepare train bundle api
+Backend/ML: setup lint format test prepare train bundle api
+Frontend:   web-install web web-check web-test web-build web-e2e   (need Node.js 20+)
 """
 
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 PY = sys.executable
+NPM = shutil.which("npm") or "npm"  # resolves npm.cmd on Windows
+WEB = str(Path(__file__).resolve().parent / "frontend")
 
 
 def pytest_allow_empty() -> int:
@@ -26,6 +31,12 @@ TASKS: dict[str, list] = {
     "prepare": [[PY, "-m", "ml.prepare", "--seed", "0"]],
     "train": [[PY, "-m", "ml.train"], [PY, "-m", "ml.aggregate"]],
     "bundle": [[PY, "-m", "ml.holdout"], [PY, "-m", "ml.select_model"], [PY, "-m", "ml.export"]],
+    "web-install": [(([NPM, "install"]), WEB)],
+    "web": [(([NPM, "run", "dev"]), WEB)],
+    "web-check": [([NPM, "run", "typecheck"], WEB), ([NPM, "run", "lint"], WEB), ([NPM, "test"], WEB)],
+    "web-test": [([NPM, "test"], WEB)],
+    "web-build": [([NPM, "run", "build"], WEB)],
+    "web-e2e": [([NPM, "run", "e2e"], WEB)],
     "api": [[PY, "-m", "uvicorn", "backend.app.main:create_app", "--factory", "--reload", "--port", "8000"]],
 }
 
@@ -45,8 +56,11 @@ def main(argv: list[str]) -> int:
             if not dry and (rc := step()):
                 return rc
             continue
-        print("->", " ".join(step))
-        if not dry and (rc := subprocess.call(step, env=env)):
+        cwd = None
+        if isinstance(step, tuple):  # (command, working directory)
+            step, cwd = step
+        print("->", " ".join(step), f"(in {cwd})" if cwd else "")
+        if not dry and (rc := subprocess.call(step, env=env, cwd=cwd)):
             return rc
     return 0
 

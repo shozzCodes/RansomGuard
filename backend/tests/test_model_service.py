@@ -6,14 +6,7 @@ import numpy as np
 import pandas as pd
 
 from backend.app.model_service import ModelService
-from backend.tests.helpers import (
-    BUNDLE,
-    ROOT,
-    benign_record,
-    malware_like_record,
-    ref_features,
-    tmpdir,
-)
+from backend.tests.helpers import BUNDLE, ROOT, benign_record, malware_like_record, ref_features, tmpdir
 
 DICT = str(ROOT / "backend" / "app" / "data" / "feature_dictionary.json")
 
@@ -131,3 +124,13 @@ def test_review_verdict_explains_what_raised_the_score():
             assert s.explanation["raises_score"] and lo <= s.logit < hi
             return
     raise AssertionError("no point on the path fell inside the review band")
+
+
+def test_feature_catalog_covers_all_inputs_in_order_with_ranges():
+    m = _svc()
+    cat = m.feature_catalog()
+    assert [f["name"] for f in cat["features"]] == m.cols and len(cat["features"]) == 55
+    assert cat["groups"][0] == "Processes" and len(cat["groups"]) == len(set(cat["groups"]))
+    assert {f["group"] for f in cat["features"]} == set(cat["groups"])
+    for f in cat["features"]:
+        assert f["label"] and f["description"] and f["min"] <= f["typical"] <= f["max"], f["name"]

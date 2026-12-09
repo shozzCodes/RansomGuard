@@ -130,6 +130,8 @@ def test_health_ready_model_template_and_docs_off():
         _login(c)
         info = c.get("/api/v1/model").json()
         assert info["available"] and "internal_evaluation" not in str(info)
+        cat = c.get("/api/v1/features").json()
+        assert len(cat["features"]) == 55 and cat["groups"][0] == "Processes"
         t = c.get("/api/v1/template.csv")
         assert t.headers["content-type"].startswith("text/csv") and t.text.startswith("sample_id,pslist.nproc")
         assert len(t.text.strip().split(",")) == 56

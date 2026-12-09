@@ -4,14 +4,8 @@ import logging
 from backend.app.errors import ApiError
 from backend.app.ingest import validate_single
 from backend.app.logging_setup import JsonFormatter
-from backend.tests.helpers import (
-    FakeClock,
-    benign_record,
-    make_ctx,
-    malware_like_record,
-    setup_and_login,
-    tmpdir,
-)
+from backend.tests.helpers import (FakeClock, benign_record, make_ctx, malware_like_record,
+                                   setup_and_login, tmpdir)
 
 
 def _scan(ctx, rec, **kw):

@@ -7,15 +7,8 @@ import re
 from fastapi import APIRouter, Depends, Request, Response
 from fastapi.responses import JSONResponse
 
-from backend.app.api.deps import (
-    check_origin,
-    clear_session_cookie,
-    client_ip,
-    get_ctx,
-    require_session,
-    require_session_csrf,
-    set_session_cookie,
-)
+from backend.app.api.deps import (check_origin, clear_session_cookie, client_ip, get_ctx, require_session,
+                                  require_session_csrf, set_session_cookie)
 from backend.app.api.schemas import ChangePasswordIn, LoginIn, ScanIn, SetupIn
 from backend.app.auth import Session
 from backend.app.context import AppContext
@@ -85,6 +78,13 @@ def auth_change_password(body: ChangePasswordIn, request: Request, ctx: AppConte
 @router.get("/model", tags=["model"])
 def model_info(ctx: AppContext = Depends(get_ctx), _: Session = Depends(require_session)) -> dict:
     return ctx.model.info()
+
+
+@router.get("/features", tags=["model"])
+def feature_catalog(ctx: AppContext = Depends(get_ctx), _: Session = Depends(require_session)) -> dict:
+    if not ctx.model.available:
+        raise model_unavailable()
+    return ctx.model.feature_catalog()
 
 
 @router.get("/template.csv", tags=["model"])

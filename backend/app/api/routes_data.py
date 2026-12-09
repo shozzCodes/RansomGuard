@@ -9,13 +9,7 @@ from typing import Any
 
 from fastapi import APIRouter, Body, Depends, File, Request, Response, UploadFile
 
-from backend.app.api.deps import (
-    check_origin,
-    client_ip,
-    get_ctx,
-    require_session,
-    require_session_csrf,
-)
+from backend.app.api.deps import check_origin, client_ip, get_ctx, require_session, require_session_csrf
 from backend.app.auth import Session
 from backend.app.context import AppContext
 from backend.app.errors import ApiError

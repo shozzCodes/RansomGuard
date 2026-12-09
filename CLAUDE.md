@@ -128,12 +128,13 @@ ransomguard/
 │   │   └── data/feature_dictionary.json   # plain-language description of each of the 55 features
 │   └── tests/
 ├── frontend/
+│   ├── e2e/                    # optional Playwright suite + stub server on the real backend core
 │   └── src/
-│       ├── app/                # router, layout shell, providers
-│       ├── pages/              # Dashboard, Analyze, BatchScan, ScanDetail, History, Reports, Settings, Login
-│       ├── components/         # VerdictBadge, ScoreGauge, FeatureContribution, UploadZone, DataTable, ...
-│       ├── api/                # client generated from OpenAPI
-│       └── lib/
+│       ├── api/                # hand-written typed client and response types (docs/api.md)
+│       ├── lib/                # pure logic, unit-tested: parseInput, format, scale, routes, errors
+│       ├── state/              # router, useAsync, auth, theme, toasts
+│       ├── components/         # Shell, ScoreRuler, Ledger, VerdictBadge, dialog, state views
+│       └── pages/              # Login/Setup, Dashboard, Analyze, ScanDetail (+ Phase 8: Batch, History, Reports, Settings)
 └── docs/                       # data_audit.md, baseline_findings.md (internal), architecture.md, security.md
 ```
 
@@ -227,9 +228,11 @@ target), `users` (if auth chosen).
 
 ## 7. Frontend (React + Vite + TypeScript)
 
-Libraries: Tailwind CSS, React Router, TanStack Query, Recharts (dashboard trends only), Papa Parse (client
-preview), Vitest + Testing Library, Playwright smoke tests. Use the `frontend-design` skill so it does not
-look templated.
+**Libraries (changed in Phase 7):** runtime = React + React DOM only. Plain CSS with design tokens instead of
+Tailwind; a tiny router and `useAsync` hook instead of React Router / TanStack Query; an SVG chart instead of
+Recharts; Vitest (node environment, rendering via `react-dom/server`) instead of Testing Library; optional Playwright
+tests in `frontend/e2e`. Reason: fewer packages to audit, and everything could be executed and tested. See
+`docs/frontend.md`.
 
 ### 7.1 Pages
 1. **Dashboard:** KPIs (scans today/total, flagged rate, needs-review count), detection trend, recent scans,
@@ -278,7 +281,7 @@ look templated.
 
 | 5 | Backend core: DB, migrations, inference, `/scans`, validation, security middleware, auth | core done and tested (101 tests); HTTP layer written, **not executed yet** (see `docs/security.md`) |
 | 6 | Backend jobs and reporting: batches, history, dashboard summary, settings, PDF/CSV reports, retention | core done and tested (158 tests); HTTP routes written, **not executed yet** |
-| 7 | Frontend shell + Dashboard + Analyze + Scan Detail | |
+| 7 | Frontend shell + Dashboard + Analyze + Scan Detail | done and verified in a real browser (87 unit tests, 28 browser steps); real `npm install`/Vite/ESLint not yet run |
 | 8 | Frontend Batch Scan + History + Reports + Settings | |
 | 9 | Hardening and ship: security review, e2e tests, Docker, docs, README, release | |
 
@@ -379,3 +382,14 @@ Ransomware and removing 6 exact duplicates: **29,227 benign / 9,523 ransomware (
   `python scripts/try_api.py --batch --csv data\raw\malmem.csv --n 10`.
 - Phase log: 0-6 done (5 and 6 pending first real run of the HTTP tests). Next: Phase 7 (frontend shell, Dashboard,
   Analyze, Scan Detail).
+
+### Phase 7 findings (frontend; see `docs/frontend.md`, `frontend/README.md`)
+- Built: sign-in + first-run setup, shell, Dashboard, Analyze (paste/upload/guided form with live explanation of
+  problems), Scan detail with the score ruler. Backend gained `GET /features` (labels, groups, typical values, ranges).
+- Verified here: strict type check, 87 tests (incl. WCAG contrast of every colour pair in both themes and an XSS check),
+  28 real-Chromium steps against the real backend core, screenshot review in light, dark and mobile.
+- Found and fixed by that: stray hamburger button on desktop (CSS specificity), clipped needle and score label, wrapped
+  table cells, control borders at 2.2:1 contrast, wrong progress expectation, and a stale "unusual input" worry
+  (real unseen rows trip it only 0.2% of the time for ransomware and 0% for benign).
+- Not yet run: real `npm install`, Vite build, ESLint, Vitest, and the FastAPI routes. Run `python tasks.py web-check`.
+- Phase log: 0-7 done. Next: Phase 8 (Batch Scan, History, Reports, Settings screens).

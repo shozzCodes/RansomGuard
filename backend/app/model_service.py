@@ -145,6 +145,17 @@ class ModelService:
             oor,
         )
 
+    def feature_catalog(self) -> dict:
+        """Everything the UI needs to label, group and sanity-check the 55 inputs."""
+        feats, groups = [], []
+        for c in self.cols:
+            fd, ref = self.fdict[c], self.ref[c]
+            if fd["group"] not in groups:
+                groups.append(fd["group"])
+            feats.append({"name": c, "label": fd["label"], "description": fd["description"], "group": fd["group"],
+                          "typical": ref["benign_median"], "min": ref["min"], "max": ref["max"]})
+        return {"groups": groups, "features": feats}
+
     # ------------------------------------------------------------------ public info
     def info(self) -> dict:
         if not self.available:

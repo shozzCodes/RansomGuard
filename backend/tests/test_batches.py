@@ -4,14 +4,8 @@ from backend.app.batches import sanitize_filename
 from backend.app.csvio import MAX_ROW_ERRORS, parse_csv
 from backend.app.errors import ApiError
 from backend.app.scans import HistoryQuery
-from backend.tests.helpers import (
-    FakeClock,
-    benign_record,
-    make_ctx,
-    malware_like_record,
-    ref_features,
-    tmpdir,
-)
+from backend.tests.helpers import (FakeClock, benign_record, make_ctx, malware_like_record, ref_features,
+                                   tmpdir)
 
 COLS = list(benign_record())
 

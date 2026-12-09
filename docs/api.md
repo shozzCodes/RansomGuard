@@ -21,6 +21,7 @@ match the frontend origin.
 | POST | `/auth/logout` | session + CSRF | 204 |
 | POST | `/auth/change-password` | session + CSRF | 204; signs out every session |
 | GET | `/model` | session | version, thresholds, labels, input contract, known limitations |
+| GET | `/features` | session | catalogue of the 55 inputs: `{groups[], features[{name,label,description,group,typical,min,max}]}`; `typical` is the benign median, `min`/`max` the training range |
 | GET | `/template.csv` | session | header-only CSV: `sample_id` + the 55 feature columns |
 | POST | `/scans` | session + CSRF | analyze one record; 201 |
 | GET | `/scans/{id}` | session | stored result |
